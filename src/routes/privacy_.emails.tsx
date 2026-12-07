@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 const LAST_UPDATED = "17 July 2026";
 const PRIVACY_EMAIL = "privacy@manyangdisabilityfoundation.org";
 
-export const Route = createFileRoute("/privacy/emails")({
+export const Route = createFileRoute("/privacy_/emails")({
   head: () => ({
     meta: [
       { title: "Email Communications Addendum — Manyang Disability Foundation" },
@@ -22,7 +22,11 @@ export const Route = createFileRoute("/privacy/emails")({
           "The emails MDF sends, their legal basis, delivery, retention and opt-out.",
       },
       { name: "robots", content: "index,follow" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manyangdisabilityfoundation.org/privacy/emails" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/privacy/emails" }],
   }),
   component: EmailAddendum,
 });

@@ -16,13 +16,13 @@ const KNOWN_CATEGORIES: GalleryImage["category"][] = [
   "livelihood",
 ];
 
-export const GalleryView: React.FC = () => {
+export const GalleryView = ({ initialImages = [] }: { initialImages?: GalleryImage[] }) => {
   const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
 
   const { content: galleryContent } = usePageSettings<GalleryContent>("gallery", {});
-  const [dbImages, setDbImages] = useState<GalleryImage[] | null>(null);
+  const [dbImages, setDbImages] = useState<GalleryImage[] | null>(initialImages);
 
   useEffect(() => {
     supabase

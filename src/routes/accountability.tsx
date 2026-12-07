@@ -3,7 +3,7 @@ import { useState } from "react";
 import { FIELD_REPORTS, FIELD_REPORTS_SUMMARY } from "@/ported/data/fieldReports";
 import { buildFieldReportsPdf, downloadBlob } from "@/lib/fieldReportsPdf";
 
-const URL = "https://manyangdisabilityfoundation.lovable.app/accountability";
+const URL = "https://manyangdisabilityfoundation.org/accountability";
 const title = "Accountability & Field Reports — Manyang Disability Foundation";
 const description = "Registration A0116724S, committee members and our dated 2026 field reports from Kakuma and Juba, with a downloadable PDF.";
 

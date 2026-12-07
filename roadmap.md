@@ -16,6 +16,6 @@
 - [ ] Verify donor approval privacy rules against the database
 - [ ] Verify admin approval and supporter saving (blocked: admin sign-in unavailable; temporary test-account request declined)
 - [ ] Publish Donors and Supporters pages and verify live PDF downloads
-- [ ] Complete technical SEO audit and fix route metadata, canonicals, noindex, internal links, sitemap and homepage structured data
+- [x] Complete source SEO audit and verify metadata, canonicals, public indexing, sitemap and homepage structured data in preview (32 sitemap pages checked)
 - [ ] Reconnect manyangdisabilityfoundation.org and configure www/domain redirects (blocked: custom domains require a paid workspace plan; upgrade card dismissed)
-- [ ] Publish SEO fixes and verify the live canonical site (blocked until domain reconnection for .org verification)
+- [ ] Publish SEO fixes and verify the live canonical site (blocked: credits exhausted before publishing; .org reconnection also requires a paid workspace plan)

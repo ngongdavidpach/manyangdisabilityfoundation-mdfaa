@@ -42,6 +42,13 @@ export const listPublicEvents = createServerFn({ method: "GET" }).handler(
   },
 );
 
+export const listPublicGalleryPhotos = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await server().from("media_assets")
+    .select("id, url, alt, tags, created_at").order("created_at", { ascending: false }).limit(200);
+  if (error) throw new Error("Gallery photos could not be loaded.");
+  return data ?? [];
+});
+
 export const getPublicEvent = createServerFn({ method: "GET" })
   .inputValidator((data) => z.object({ slug: z.string() }).parse(data))
   .handler(async ({ data }): Promise<PublicEvent | null> => {

@@ -9,7 +9,6 @@ const SEO_FIELDS = [
   { path: "seo.title", label: "SEO title (browser tab + search result)", type: "text" },
   { path: "seo.description", label: "SEO description (search result snippet)", type: "textarea" },
   { path: "seo.ogImage", label: "Social share image (og:image)", type: "image" },
-  { path: "seo.noindex", label: "Hide this page from search engines (noindex)", type: "bool" },
 ];
 
 const PAGES_RAW = [

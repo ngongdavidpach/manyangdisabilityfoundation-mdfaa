@@ -1,3 +1,4 @@
+import { usePublishedPage } from "../../contexts/PublishedContentContext";
 import { ShareButton } from "@/ported/components/ShareButton";
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "@tanstack/react-router";
@@ -29,17 +30,20 @@ interface NewsRow {
   published_at: string | null;
 }
 
-export const HomeView = () => {
+export const HomeView = ({ initialArticles = [] }: { initialArticles?: NewsRow[] }) => {
+  const home = usePublishedPage("home") ?? {};
+  const programSettings = usePublishedPage("programs") ?? {};
+  const donate = usePublishedPage("donate") ?? {};
   const navigate = useNavigate();
-  const [articles, setArticles] = useState<NewsRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [insight, setInsight] = useState<InsightContent | null>(null);
-  const [showInsight, setShowInsight] = useState(false);
-  const [heroImage, setHeroImage] = useState("");
-  const [focusAreas, setFocusAreas] = useState<FocusArea[]>([]);
-  const [programsHeading, setProgramsHeading] = useState("Our Programs");
-  const [showPrograms, setShowPrograms] = useState(true);
-  const [showDonateButton, setShowDonateButton] = useState(true);
+  const [articles, setArticles] = useState<NewsRow[]>(initialArticles.slice(0, 3));
+  const [loading, setLoading] = useState(false);
+  const [insight, setInsight] = useState<InsightContent | null>(home["insight"] ?? null);
+  const [showInsight, setShowInsight] = useState(!!home["showInsight"]);
+  const [heroImage, setHeroImage] = useState(home["hero"]?.image ?? "");
+  const [focusAreas, setFocusAreas] = useState<FocusArea[]>(programSettings["showFocusAreasOnHome"] === false ? [] : normalizeFocusAreas(programSettings["focusAreas"]));
+  const [programsHeading, setProgramsHeading] = useState(home["programsHeading"] ?? "Our Programs");
+  const [showPrograms, setShowPrograms] = useState(home["showPrograms"] !== false);
+  const [showDonateButton, setShowDonateButton] = useState(donate["showDonateButton"] !== false);
 
   useEffect(() => {
     supabase
@@ -223,13 +227,12 @@ export const HomeView = () => {
                   {programsHeading}
                 </h2>
               </div>
-              <button
-                onClick={() => navigate({ to: "/programs" })}
+              <Link to="/programs"
                 className="text-blue-600 hover:text-blue-800 font-semibold text-xs flex items-center gap-1 group"
               >
                 <span>See all programs</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {focusAreas.map((area, i) => {
@@ -281,13 +284,12 @@ export const HomeView = () => {
             </h2>
 
           </div>
-          <button
-            onClick={() => navigate({ to: "/news" })}
+          <Link to="/news"
             className="text-blue-600 hover:text-blue-800 font-semibold text-xs flex items-center gap-1 group"
           >
             <span>All Articles</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </Link>
         </div>
 
         {loading ? (
@@ -299,9 +301,9 @@ export const HomeView = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {articles.map((article) => (
-              <div
+              <Link
                 key={article.id}
-                onClick={() => navigate({ to: "/news/$slug", params: { slug: article.slug } })}
+                to="/news/$slug" params={{ slug: article.slug }}
                 className="bg-white rounded-xl overflow-hidden border border-slate-200 hover:shadow-sm cursor-pointer transition-all flex flex-col justify-between group"
               >
                 <div>
@@ -336,7 +338,7 @@ export const HomeView = () => {
                     Read ›
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         )}

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-
-const BASE_URL = "https://manyangdisabilityfoundation.org";
+import { canonicalUrl, escapeXml } from "@/lib/siteUrls";
 
 interface SitemapEntry {
   path: string;
@@ -37,63 +36,81 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/events", changefreq: "weekly", priority: "0.7" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/privacy/emails", changefreq: "yearly", priority: "0.3" },
+          { path: "/cookie-settings", changefreq: "yearly", priority: "0.3" },
+          { path: "/portal/coordinators", changefreq: "monthly", priority: "0.4" },
+          { path: "/portal/fundraisers", changefreq: "monthly", priority: "0.4" },
 
         ];
-        // /portal/* routes are noindex and intentionally excluded from the sitemap.
-
-        // News articles
+        // Use only published records. Fail closed rather than silently emitting an incomplete sitemap.
         try {
           const { createClient } = await import("@supabase/supabase-js");
+          const key = process.env['SUPABASE_PUBLISHABLE_KEY'];
+          const url = process.env['SUPABASE_URL'];
+          if (!key || !url) throw new Error("Missing public site configuration");
           const client = createClient(
-            process.env.SUPABASE_URL!,
-            process.env.SUPABASE_PUBLISHABLE_KEY!,
-            { auth: { storage: undefined, persistSession: false, autoRefreshToken: false } },
+            url, key,
+            {
+              auth: { persistSession: false, autoRefreshToken: false },
+              global: { fetch: (input, init) => {
+                const headers = new Headers(init?.headers);
+                if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`) headers.delete("Authorization");
+                headers.set("apikey", key);
+                return fetch(input, { ...init, headers });
+              } },
+            },
           );
-          const { data } = await client
-            .from("news_articles")
-            .select("slug")
-            .eq("status", "published");
-          for (const a of (data as Array<{ slug: string }>) || []) {
-            entries.push({ path: `/news/${a.slug}`, changefreq: "monthly", priority: "0.6" });
-          }
-          const { data: eventsData } = await client
-            .from("events")
-            .select("slug")
-            .eq("status", "published");
-          for (const e of (eventsData as Array<{ slug: string }>) || []) {
-            entries.push({ path: `/events/${e.slug}`, changefreq: "weekly", priority: "0.6" });
+          for (const table of ["news_articles", "events"] as const) {
+            for (let offset = 0; ; offset += 500) {
+              const { data: rows, error } = await client.from(table).select("slug")
+                .eq("status", "published").order("slug").range(offset, offset + 499);
+              if (error) throw error;
+              for (const row of rows ?? []) {
+                if (typeof row.slug === "string" && row.slug.trim()) entries.push({
+                  path: `/${table === "news_articles" ? "news" : "events"}/${encodeURIComponent(row.slug)}`,
+                  changefreq: table === "news_articles" ? "monthly" : "weekly", priority: "0.6",
+                });
+              }
+              if (!rows || rows.length < 500) break;
+            }
           }
 
           // Program pages (admin-editable focus areas)
-          const { data: programsPage } = await client
+          const { data: programsPage, error: programsError } = await client
             .from("page_settings")
             .select("content")
             .eq("page_key", "programs")
             .eq("published", true)
             .maybeSingle();
+          if (programsError) throw programsError;
           const { normalizeFocusAreas } = await import("@/ported/lib/focusAreas");
           for (const p of normalizeFocusAreas(
             (programsPage?.content as { focusAreas?: unknown } | null)?.focusAreas,
           )) {
             if (p.slug) {
-              entries.push({ path: `/programs/${p.slug}`, changefreq: "monthly", priority: "0.7" });
+              entries.push({ path: `/programs/${encodeURIComponent(p.slug)}`, changefreq: "monthly", priority: "0.7" });
             }
           }
-          const { data: csrRow } = await client
+          const { data: csrRow, error: csrError } = await client
             .from("page_settings")
             .select("content")
             .eq("page_key", "csr-sponsorship")
+            .eq("published", true)
             .maybeSingle();
-          if ((csrRow?.content as { visible?: boolean } | null)?.visible === false) {
+          if (csrError) throw csrError;
+          if (!csrRow || (csrRow.content as { visible?: boolean } | null)?.visible === false) {
             const i = entries.findIndex((e) => e.path === "/csr-sponsorship");
             if (i >= 0) entries.splice(i, 1);
           }
-        } catch {}
+        } catch (error) {
+          console.error("Sitemap content read failed", error);
+          return new Response("Sitemap temporarily unavailable", { status: 503, headers: { "Retry-After": "300", "Cache-Control": "no-store" } });
+        }
 
-        const urls = entries.map((e) =>
+        const unique = Array.from(new Map(entries.map(entry => [canonicalUrl(entry.path), entry])).values());
+        const urls = unique.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${escapeXml(canonicalUrl(e.path))}</loc>`,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,
             `  </url>`,

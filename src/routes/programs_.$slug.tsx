@@ -5,7 +5,7 @@ import { focusAreaIcon } from "../ported/lib/focusAreas";
 
 const BASE = "https://manyangdisabilityfoundation.org";
 
-export const Route = createFileRoute("/programs/$slug")({
+export const Route = createFileRoute("/programs_/$slug")({
   loader: async ({ params }) => {
     const program = await getPublicProgram({ data: { slug: params.slug } });
     if (!program) throw notFound();

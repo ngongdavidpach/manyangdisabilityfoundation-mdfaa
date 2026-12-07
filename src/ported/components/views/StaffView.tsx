@@ -23,6 +23,7 @@ export function StaffView({ staff }: StaffViewProps) {
           <h1 className="text-3xl font-extrabold leading-tight text-slate-950 sm:text-5xl">
             Meet the people behind the success of Manyang Disability Foundation
           </h1>
+          <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">The foundation's team supports people with disabilities through mobility aids, healthcare and community programs. Our committee and registration details are published alongside the 2026 field reports on the Accountability page.</p>
         </div>
       </section>
 

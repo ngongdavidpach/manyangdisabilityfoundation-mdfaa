@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { getPublicSupporters } from "@/lib/publicContent.functions";
 import { buildListPdf } from "@/lib/listPdf";
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/supporters")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manyangdisabilityfoundation.org/supporters" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/supporters" }],
@@ -41,7 +42,8 @@ function SupportersPage() {
   return (
     <main className="max-w-4xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold mb-2">{s.heading}</h1>
-      {s.intro && <p className="text-muted-foreground mb-6">{s.intro}</p>}
+      <p className="text-muted-foreground mb-6">{s.intro || "Manyang Disability Foundation brings together people who contribute their time, skills and resources to disability support. We thank the volunteers, community members and partners who help make this work possible."}</p>
+      <p className="text-muted-foreground mb-6">Our work includes wheelchairs for children in Kakuma and surgical support for children from Juba and Kakuma. <Link to="/field-reports" className="text-primary underline">Read the dated field reports</Link> or <Link to="/get-involved" className="text-primary underline">join the foundation's work</Link>.</p>
       {s.items.length === 0 ? (
         <p className="py-10 text-center text-muted-foreground">Supporters coming soon.</p>
       ) : (

@@ -12,7 +12,7 @@ function esc(s: string | null | undefined): string {
     .replace(/'/g, "&apos;");
 }
 
-export const Route = createFileRoute("/programs/rss.xml")({
+export const Route = createFileRoute("/programs_/rss.xml")({
   server: {
     handlers: {
       GET: async () => {
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/programs/rss.xml")({
           `<channel>`,
           `  <title>Manyang Disability Foundation — Programs</title>`,
           `  <link>${BASE_URL}/programs</link>`,
-          `  <atom:link href="${BASE_URL}/programs.rss.xml" rel="self" type="application/rss+xml" />`,
+          `  <atom:link href="${BASE_URL}/programs/rss.xml" rel="self" type="application/rss+xml" />`,
           `  <description>Updates on mobility aids, surgical assistance, inclusive education, and livelihood programs.</description>`,
           `  <language>en</language>`,
           `  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>`,

@@ -135,7 +135,13 @@ export const Route = createFileRoute("/cookie-settings")({
         content:
           "Manage cookie preferences: strictly necessary, analytics, and marketing categories.",
       },
+      { property: "og:title", content: "Cookie settings — Manyang Disability Foundation" },
+      { property: "og:description", content: "Manage cookie preferences: strictly necessary, analytics, and marketing categories." },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manyangdisabilityfoundation.org/cookie-settings" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/cookie-settings" }],
   }),
   component: Page,
 });

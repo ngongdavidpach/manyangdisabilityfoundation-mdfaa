@@ -8,7 +8,7 @@ function truncate(s: string, n: number) {
   return s.length <= n ? s : s.slice(0, n - 1).trimEnd() + "…";
 }
 
-export const Route = createFileRoute("/events/$slug")({
+export const Route = createFileRoute("/events_/$slug")({
   loader: async ({ params }) => {
     const event = await getPublicEvent({ data: { slug: params.slug } });
     if (!event) throw notFound();

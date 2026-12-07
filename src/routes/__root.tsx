@@ -18,6 +18,8 @@ import { AuthProvider } from "../ported/contexts/AuthContext";
 import { Navbar } from "../ported/components/Navbar";
 import { Footer } from "../ported/components/Footer";
 import { CookieConsentProvider } from "../ported/hooks/useCookieConsent";
+import { getPublishedSiteContent } from "../lib/publicSiteContent.functions";
+import { PublishedContentContext } from "../ported/contexts/PublishedContentContext";
 
 function NotFoundComponent() {
   return (
@@ -79,6 +81,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: () => getPublishedSiteContent(),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -96,7 +99,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/images/logo.png" },
       { rel: "apple-touch-icon", href: "/images/logo.png" },
-      { rel: "manifest", href: "/manifest.webmanifest" },
       {
         rel: "alternate",
         type: "application/rss+xml",
@@ -107,22 +109,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "alternate",
         type: "application/rss+xml",
         title: "MDF — Programs",
-        href: "https://manyangdisabilityfoundation.org/programs.rss.xml",
-      },
-    ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Manyang Disability Foundation",
-          url: "https://manyangdisabilityfoundation.org/",
-          logo: "https://manyangdisabilityfoundation.org/images/logo.png",
-          description:
-            "Manyang Disability Foundation supports persons with disabilities through mobility aids, healthcare access, inclusive education, and sustainable livelihoods.",
-          sameAs: ["https://manyangdisabilityfoundation.lovable.app"],
-        }),
+        href: "https://manyangdisabilityfoundation.org/programs/rss.xml",
       },
     ],
   }),
@@ -163,6 +150,7 @@ function ClientShell() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pages = Route.useLoaderData();
   useEffect(() => {
     registerServiceWorker();
   }, []);
@@ -170,7 +158,9 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <CookieConsentProvider>
-          <ClientShell />
+          <PublishedContentContext.Provider value={pages}>
+            <ClientShell />
+          </PublishedContentContext.Provider>
         </CookieConsentProvider>
       </AuthProvider>
     </QueryClientProvider>

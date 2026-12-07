@@ -1,6 +1,6 @@
 import { ShareButton } from "@/ported/components/ShareButton";
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import {
   ArrowLeft,
@@ -425,11 +425,9 @@ export const NewsView: React.FC<NewsViewProps> = ({ articleId, initialArticles, 
           {/* Main Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredArticles.map((article) => (
-              <div
+              <Link
                 key={article.id}
-                onClick={() =>
-                  navigate({ to: "/news/$slug", params: { slug: String(article.id) } })
-                }
+                to="/news/$slug" params={{ slug: String(article.id) }}
                 className="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md cursor-pointer transition-all flex flex-col justify-between group"
               >
                 <div>
@@ -472,7 +470,7 @@ export const NewsView: React.FC<NewsViewProps> = ({ articleId, initialArticles, 
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

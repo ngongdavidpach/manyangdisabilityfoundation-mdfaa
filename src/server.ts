@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { canonicalRedirect } from "./lib/siteUrls";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -130,6 +131,8 @@ async function applySecurityHeaders(response: Response, request: Request): Promi
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const target = canonicalRedirect(request.url, request.method);
+      if (target) return new Response(null, { status: 301, headers: { Location: target } });
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { listPublicDonors } from "@/lib/publicContent.functions";
 import { buildListPdf } from "@/lib/listPdf";
@@ -20,6 +20,7 @@ export const Route = createFileRoute("/donors")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manyangdisabilityfoundation.org/donors" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/donors" }],
@@ -48,6 +49,7 @@ function DonorsPage() {
     <main className="max-w-4xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold mb-2">Our Donors</h1>
       <p className="text-muted-foreground mb-6">Thank you to everyone who pledged. Only staff-approved pledges are listed. Pledged amounts are not confirmation of payment received.</p>
+      <p className="text-muted-foreground mb-6">Donor support contributes to the foundation's disability programs, including wheelchairs for children in Kakuma and surgery for children from Juba and Kakuma. Our <Link to="/field-reports" className="text-primary underline">2026 field reports</Link> describe this work, and our <Link to="/accountability" className="text-primary underline">accountability page</Link> identifies the association and its committee.</p>
       {donors.length === 0 ? (
         <p className="py-10 text-center text-muted-foreground">Donor recognition coming soon.</p>
       ) : (

@@ -1,10 +1,12 @@
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { usePublishedPage } from "../contexts/PublishedContentContext";
 
 export function usePageSettings<T = any>(pageKey: string, fallback: T) {
-  const [content, setContent] = useState<T>(fallback);
-  const [published, setPublishedState] = useState<boolean>(false);
-  const [loading, setLoading] = useState(true);
+  const initial = usePublishedPage(pageKey);
+  const [content, setContent] = useState<T>(initial ? { ...fallback, ...initial } as T : fallback);
+  const [published, setPublishedState] = useState<boolean>(!!initial);
+  const [loading, setLoading] = useState(!initial);
 
   const load = useCallback(async () => {
     const { data } = await supabase

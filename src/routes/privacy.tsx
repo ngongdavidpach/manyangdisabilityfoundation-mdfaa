@@ -18,7 +18,11 @@ export const Route = createFileRoute("/privacy")({
         content: "How we handle personal data, your GDPR/APP rights, retention periods, and how to contact us.",
       },
       { name: "robots", content: "index,follow" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://manyangdisabilityfoundation.org/privacy" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/privacy" }],
   }),
   component: PrivacyPage,
 });

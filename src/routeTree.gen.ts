@@ -40,20 +40,20 @@ import { Route as AuthChangePasswordRouteImport } from './routes/auth.change-pas
 import { Route as AuthDeleteAccountRouteImport } from './routes/auth.delete-account'
 import { Route as AuthForgotPasswordRouteImport } from './routes/auth.forgot-password'
 import { Route as AuthResetPasswordRouteImport } from './routes/auth.reset-password'
-import { Route as DashboardActivityRouteImport } from './routes/dashboard.activity'
+import { Route as DashboardActivityRouteImport } from './routes/dashboard_.activity'
 import { Route as EmailPreferencesRouteImport } from './routes/email/preferences'
-import { Route as EventsSlugRouteImport } from './routes/events.$slug'
+import { Route as EventsSlugRouteImport } from './routes/events_.$slug'
 import { Route as FaqDonationsRouteImport } from './routes/faq.donations'
 import { Route as GuidesDonateSuppliesRouteImport } from './routes/guides.donate-supplies'
 import { Route as GuidesFreeMedicalEquipmentRouteImport } from './routes/guides.free-medical-equipment'
 import { Route as GuidesMobilityAidGrantsRouteImport } from './routes/guides.mobility-aid-grants'
-import { Route as NewsSlugRouteImport } from './routes/news.$slug'
-import { Route as NewsArchiveRouteImport } from './routes/news.archive'
+import { Route as NewsSlugRouteImport } from './routes/news_.$slug'
+import { Route as NewsArchiveRouteImport } from './routes/news_.archive'
 import { Route as PortalCoordinatorsRouteImport } from './routes/portal.coordinators'
 import { Route as PortalFundraisersRouteImport } from './routes/portal.fundraisers'
-import { Route as PrivacyEmailsRouteImport } from './routes/privacy.emails'
-import { Route as ProgramsSlugRouteImport } from './routes/programs.$slug'
-import { Route as ProgramsRssDotxmlRouteImport } from './routes/programs.rss[.]xml'
+import { Route as PrivacyEmailsRouteImport } from './routes/privacy_.emails'
+import { Route as ProgramsSlugRouteImport } from './routes/programs_.$slug'
+import { Route as ProgramsRssDotxmlRouteImport } from './routes/programs_.rss[.]xml'
 import { Route as ReceiptsReferenceRouteImport } from './routes/receipts.$reference'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
@@ -222,9 +222,9 @@ const AuthResetPasswordRoute = AuthResetPasswordRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardActivityRoute = DashboardActivityRouteImport.update({
-  id: '/activity',
-  path: '/activity',
-  getParentRoute: () => DashboardRoute,
+  id: '/dashboard_/activity',
+  path: '/dashboard/activity',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const EmailPreferencesRoute = EmailPreferencesRouteImport.update({
   id: '/email/preferences',
@@ -232,9 +232,9 @@ const EmailPreferencesRoute = EmailPreferencesRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsSlugRoute = EventsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => EventsRoute,
+  id: '/events_/$slug',
+  path: '/events/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const FaqDonationsRoute = FaqDonationsRouteImport.update({
   id: '/faq/donations',
@@ -258,14 +258,14 @@ const GuidesMobilityAidGrantsRoute = GuidesMobilityAidGrantsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewsSlugRoute = NewsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => NewsRoute,
+  id: '/news_/$slug',
+  path: '/news/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const NewsArchiveRoute = NewsArchiveRouteImport.update({
-  id: '/archive',
-  path: '/archive',
-  getParentRoute: () => NewsRoute,
+  id: '/news_/archive',
+  path: '/news/archive',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PortalCoordinatorsRoute = PortalCoordinatorsRouteImport.update({
   id: '/portal/coordinators',
@@ -278,19 +278,19 @@ const PortalFundraisersRoute = PortalFundraisersRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyEmailsRoute = PrivacyEmailsRouteImport.update({
-  id: '/emails',
-  path: '/emails',
-  getParentRoute: () => PrivacyRoute,
+  id: '/privacy_/emails',
+  path: '/privacy/emails',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramsSlugRoute = ProgramsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => ProgramsRoute,
+  id: '/programs_/$slug',
+  path: '/programs/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProgramsRssDotxmlRoute = ProgramsRssDotxmlRouteImport.update({
-  id: '/rss.xml',
-  path: '/rss.xml',
-  getParentRoute: () => ProgramsRoute,
+  id: '/programs_/rss.xml',
+  path: '/programs/rss.xml',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ReceiptsReferenceRoute = ReceiptsReferenceRouteImport.update({
   id: '/receipts/$reference',
@@ -351,17 +351,17 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/csr-sponsorship': typeof CsrSponsorshipRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard': typeof DashboardRoute
   '/donate': typeof DonateRoute
   '/donors': typeof DonorsRoute
-  '/events': typeof EventsRouteWithChildren
+  '/events': typeof EventsRoute
   '/field-reports': typeof FieldReportsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
   '/mcp': typeof McpRoute
-  '/news': typeof NewsRouteWithChildren
-  '/privacy': typeof PrivacyRouteWithChildren
-  '/programs': typeof ProgramsRouteWithChildren
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/programs': typeof ProgramsRoute
   '/request': typeof RequestRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -407,17 +407,17 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/csr-sponsorship': typeof CsrSponsorshipRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard': typeof DashboardRoute
   '/donate': typeof DonateRoute
   '/donors': typeof DonorsRoute
-  '/events': typeof EventsRouteWithChildren
+  '/events': typeof EventsRoute
   '/field-reports': typeof FieldReportsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
   '/mcp': typeof McpRoute
-  '/news': typeof NewsRouteWithChildren
-  '/privacy': typeof PrivacyRouteWithChildren
-  '/programs': typeof ProgramsRouteWithChildren
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/programs': typeof ProgramsRoute
   '/request': typeof RequestRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -464,17 +464,17 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookie-settings': typeof CookieSettingsRoute
   '/csr-sponsorship': typeof CsrSponsorshipRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/dashboard': typeof DashboardRoute
   '/donate': typeof DonateRoute
   '/donors': typeof DonorsRoute
-  '/events': typeof EventsRouteWithChildren
+  '/events': typeof EventsRoute
   '/field-reports': typeof FieldReportsRoute
   '/gallery': typeof GalleryRoute
   '/get-involved': typeof GetInvolvedRoute
   '/mcp': typeof McpRoute
-  '/news': typeof NewsRouteWithChildren
-  '/privacy': typeof PrivacyRouteWithChildren
-  '/programs': typeof ProgramsRouteWithChildren
+  '/news': typeof NewsRoute
+  '/privacy': typeof PrivacyRoute
+  '/programs': typeof ProgramsRoute
   '/request': typeof RequestRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -488,20 +488,20 @@ export interface FileRoutesById {
   '/auth/delete-account': typeof AuthDeleteAccountRoute
   '/auth/forgot-password': typeof AuthForgotPasswordRoute
   '/auth/reset-password': typeof AuthResetPasswordRoute
-  '/dashboard/activity': typeof DashboardActivityRoute
+  '/dashboard_/activity': typeof DashboardActivityRoute
   '/email/preferences': typeof EmailPreferencesRoute
-  '/events/$slug': typeof EventsSlugRoute
+  '/events_/$slug': typeof EventsSlugRoute
   '/faq/donations': typeof FaqDonationsRoute
   '/guides/donate-supplies': typeof GuidesDonateSuppliesRoute
   '/guides/free-medical-equipment': typeof GuidesFreeMedicalEquipmentRoute
   '/guides/mobility-aid-grants': typeof GuidesMobilityAidGrantsRoute
-  '/news/$slug': typeof NewsSlugRoute
-  '/news/archive': typeof NewsArchiveRoute
+  '/news_/$slug': typeof NewsSlugRoute
+  '/news_/archive': typeof NewsArchiveRoute
   '/portal/coordinators': typeof PortalCoordinatorsRoute
   '/portal/fundraisers': typeof PortalFundraisersRoute
-  '/privacy/emails': typeof PrivacyEmailsRoute
-  '/programs/$slug': typeof ProgramsSlugRoute
-  '/programs/rss.xml': typeof ProgramsRssDotxmlRoute
+  '/privacy_/emails': typeof PrivacyEmailsRoute
+  '/programs_/$slug': typeof ProgramsSlugRoute
+  '/programs_/rss.xml': typeof ProgramsRssDotxmlRoute
   '/receipts/$reference': typeof ReceiptsReferenceRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -658,20 +658,20 @@ export interface FileRouteTypes {
     | '/auth/delete-account'
     | '/auth/forgot-password'
     | '/auth/reset-password'
-    | '/dashboard/activity'
+    | '/dashboard_/activity'
     | '/email/preferences'
-    | '/events/$slug'
+    | '/events_/$slug'
     | '/faq/donations'
     | '/guides/donate-supplies'
     | '/guides/free-medical-equipment'
     | '/guides/mobility-aid-grants'
-    | '/news/$slug'
-    | '/news/archive'
+    | '/news_/$slug'
+    | '/news_/archive'
     | '/portal/coordinators'
     | '/portal/fundraisers'
-    | '/privacy/emails'
-    | '/programs/$slug'
-    | '/programs/rss.xml'
+    | '/privacy_/emails'
+    | '/programs_/$slug'
+    | '/programs_/rss.xml'
     | '/receipts/$reference'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
@@ -691,17 +691,17 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookieSettingsRoute: typeof CookieSettingsRoute
   CsrSponsorshipRoute: typeof CsrSponsorshipRoute
-  DashboardRoute: typeof DashboardRouteWithChildren
+  DashboardRoute: typeof DashboardRoute
   DonateRoute: typeof DonateRoute
   DonorsRoute: typeof DonorsRoute
-  EventsRoute: typeof EventsRouteWithChildren
+  EventsRoute: typeof EventsRoute
   FieldReportsRoute: typeof FieldReportsRoute
   GalleryRoute: typeof GalleryRoute
   GetInvolvedRoute: typeof GetInvolvedRoute
   McpRoute: typeof McpRoute
-  NewsRoute: typeof NewsRouteWithChildren
-  PrivacyRoute: typeof PrivacyRouteWithChildren
-  ProgramsRoute: typeof ProgramsRouteWithChildren
+  NewsRoute: typeof NewsRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ProgramsRoute: typeof ProgramsRoute
   RequestRoute: typeof RequestRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -715,13 +715,20 @@ export interface RootRouteChildren {
   AuthDeleteAccountRoute: typeof AuthDeleteAccountRoute
   AuthForgotPasswordRoute: typeof AuthForgotPasswordRoute
   AuthResetPasswordRoute: typeof AuthResetPasswordRoute
+  DashboardActivityRoute: typeof DashboardActivityRoute
   EmailPreferencesRoute: typeof EmailPreferencesRoute
+  EventsSlugRoute: typeof EventsSlugRoute
   FaqDonationsRoute: typeof FaqDonationsRoute
   GuidesDonateSuppliesRoute: typeof GuidesDonateSuppliesRoute
   GuidesFreeMedicalEquipmentRoute: typeof GuidesFreeMedicalEquipmentRoute
   GuidesMobilityAidGrantsRoute: typeof GuidesMobilityAidGrantsRoute
+  NewsSlugRoute: typeof NewsSlugRoute
+  NewsArchiveRoute: typeof NewsArchiveRoute
   PortalCoordinatorsRoute: typeof PortalCoordinatorsRoute
   PortalFundraisersRoute: typeof PortalFundraisersRoute
+  PrivacyEmailsRoute: typeof PrivacyEmailsRoute
+  ProgramsSlugRoute: typeof ProgramsSlugRoute
+  ProgramsRssDotxmlRoute: typeof ProgramsRssDotxmlRoute
   ReceiptsReferenceRoute: typeof ReceiptsReferenceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
@@ -952,12 +959,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/activity': {
-      id: '/dashboard/activity'
-      path: '/activity'
+    '/dashboard_/activity': {
+      id: '/dashboard_/activity'
+      path: '/dashboard/activity'
       fullPath: '/dashboard/activity'
       preLoaderRoute: typeof DashboardActivityRouteImport
-      parentRoute: typeof DashboardRoute
+      parentRoute: typeof rootRouteImport
     }
     '/email/preferences': {
       id: '/email/preferences'
@@ -966,12 +973,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmailPreferencesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/events/$slug': {
-      id: '/events/$slug'
-      path: '/$slug'
+    '/events_/$slug': {
+      id: '/events_/$slug'
+      path: '/events/$slug'
       fullPath: '/events/$slug'
       preLoaderRoute: typeof EventsSlugRouteImport
-      parentRoute: typeof EventsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/faq/donations': {
       id: '/faq/donations'
@@ -1001,19 +1008,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesMobilityAidGrantsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/news/$slug': {
-      id: '/news/$slug'
-      path: '/$slug'
+    '/news_/$slug': {
+      id: '/news_/$slug'
+      path: '/news/$slug'
       fullPath: '/news/$slug'
       preLoaderRoute: typeof NewsSlugRouteImport
-      parentRoute: typeof NewsRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/news/archive': {
-      id: '/news/archive'
-      path: '/archive'
+    '/news_/archive': {
+      id: '/news_/archive'
+      path: '/news/archive'
       fullPath: '/news/archive'
       preLoaderRoute: typeof NewsArchiveRouteImport
-      parentRoute: typeof NewsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/portal/coordinators': {
       id: '/portal/coordinators'
@@ -1029,26 +1036,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalFundraisersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/privacy/emails': {
-      id: '/privacy/emails'
-      path: '/emails'
+    '/privacy_/emails': {
+      id: '/privacy_/emails'
+      path: '/privacy/emails'
       fullPath: '/privacy/emails'
       preLoaderRoute: typeof PrivacyEmailsRouteImport
-      parentRoute: typeof PrivacyRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/programs/$slug': {
-      id: '/programs/$slug'
-      path: '/$slug'
+    '/programs_/$slug': {
+      id: '/programs_/$slug'
+      path: '/programs/$slug'
       fullPath: '/programs/$slug'
       preLoaderRoute: typeof ProgramsSlugRouteImport
-      parentRoute: typeof ProgramsRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/programs/rss.xml': {
-      id: '/programs/rss.xml'
-      path: '/rss.xml'
+    '/programs_/rss.xml': {
+      id: '/programs_/rss.xml'
+      path: '/programs/rss.xml'
       fullPath: '/programs/rss.xml'
       preLoaderRoute: typeof ProgramsRssDotxmlRouteImport
-      parentRoute: typeof ProgramsRoute
+      parentRoute: typeof rootRouteImport
     }
     '/receipts/$reference': {
       id: '/receipts/$reference'
@@ -1116,66 +1123,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface DashboardRouteChildren {
-  DashboardActivityRoute: typeof DashboardActivityRoute
-}
-
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardActivityRoute: DashboardActivityRoute,
-}
-
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
-)
-
-interface EventsRouteChildren {
-  EventsSlugRoute: typeof EventsSlugRoute
-}
-
-const EventsRouteChildren: EventsRouteChildren = {
-  EventsSlugRoute: EventsSlugRoute,
-}
-
-const EventsRouteWithChildren =
-  EventsRoute._addFileChildren(EventsRouteChildren)
-
-interface NewsRouteChildren {
-  NewsSlugRoute: typeof NewsSlugRoute
-  NewsArchiveRoute: typeof NewsArchiveRoute
-}
-
-const NewsRouteChildren: NewsRouteChildren = {
-  NewsSlugRoute: NewsSlugRoute,
-  NewsArchiveRoute: NewsArchiveRoute,
-}
-
-const NewsRouteWithChildren = NewsRoute._addFileChildren(NewsRouteChildren)
-
-interface PrivacyRouteChildren {
-  PrivacyEmailsRoute: typeof PrivacyEmailsRoute
-}
-
-const PrivacyRouteChildren: PrivacyRouteChildren = {
-  PrivacyEmailsRoute: PrivacyEmailsRoute,
-}
-
-const PrivacyRouteWithChildren =
-  PrivacyRoute._addFileChildren(PrivacyRouteChildren)
-
-interface ProgramsRouteChildren {
-  ProgramsSlugRoute: typeof ProgramsSlugRoute
-  ProgramsRssDotxmlRoute: typeof ProgramsRssDotxmlRoute
-}
-
-const ProgramsRouteChildren: ProgramsRouteChildren = {
-  ProgramsSlugRoute: ProgramsSlugRoute,
-  ProgramsRssDotxmlRoute: ProgramsRssDotxmlRoute,
-}
-
-const ProgramsRouteWithChildren = ProgramsRoute._addFileChildren(
-  ProgramsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -1184,17 +1131,17 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookieSettingsRoute: CookieSettingsRoute,
   CsrSponsorshipRoute: CsrSponsorshipRoute,
-  DashboardRoute: DashboardRouteWithChildren,
+  DashboardRoute: DashboardRoute,
   DonateRoute: DonateRoute,
   DonorsRoute: DonorsRoute,
-  EventsRoute: EventsRouteWithChildren,
+  EventsRoute: EventsRoute,
   FieldReportsRoute: FieldReportsRoute,
   GalleryRoute: GalleryRoute,
   GetInvolvedRoute: GetInvolvedRoute,
   McpRoute: McpRoute,
-  NewsRoute: NewsRouteWithChildren,
-  PrivacyRoute: PrivacyRouteWithChildren,
-  ProgramsRoute: ProgramsRouteWithChildren,
+  NewsRoute: NewsRoute,
+  PrivacyRoute: PrivacyRoute,
+  ProgramsRoute: ProgramsRoute,
   RequestRoute: RequestRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -1209,13 +1156,20 @@ const rootRouteChildren: RootRouteChildren = {
   AuthDeleteAccountRoute: AuthDeleteAccountRoute,
   AuthForgotPasswordRoute: AuthForgotPasswordRoute,
   AuthResetPasswordRoute: AuthResetPasswordRoute,
+  DashboardActivityRoute: DashboardActivityRoute,
   EmailPreferencesRoute: EmailPreferencesRoute,
+  EventsSlugRoute: EventsSlugRoute,
   FaqDonationsRoute: FaqDonationsRoute,
   GuidesDonateSuppliesRoute: GuidesDonateSuppliesRoute,
   GuidesFreeMedicalEquipmentRoute: GuidesFreeMedicalEquipmentRoute,
   GuidesMobilityAidGrantsRoute: GuidesMobilityAidGrantsRoute,
+  NewsSlugRoute: NewsSlugRoute,
+  NewsArchiveRoute: NewsArchiveRoute,
   PortalCoordinatorsRoute: PortalCoordinatorsRoute,
   PortalFundraisersRoute: PortalFundraisersRoute,
+  PrivacyEmailsRoute: PrivacyEmailsRoute,
+  ProgramsSlugRoute: ProgramsSlugRoute,
+  ProgramsRssDotxmlRoute: ProgramsRssDotxmlRoute,
   ReceiptsReferenceRoute: ReceiptsReferenceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,

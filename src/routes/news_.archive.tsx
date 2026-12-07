@@ -69,14 +69,14 @@ const fetchArchive = createServerFn({ method: "GET" })
     };
   });
 
-type ArchiveSearch = { page: number; year: string };
+type ArchiveSearch = { page?: number; year?: string };
 
-export const Route = createFileRoute("/news/archive")({
+export const Route = createFileRoute("/news_/archive")({
   validateSearch: (search: Record<string, unknown>): ArchiveSearch => {
     const rawPage = Number(search.page);
     const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
     const year = typeof search.year === "string" && search.year.length > 0 ? search.year : "all";
-    return { page, year };
+    return { ...(page > 1 ? { page } : {}), ...(year !== "all" ? { year } : {}) };
   },
   head: () => ({
     meta: [
@@ -92,16 +92,18 @@ export const Route = createFileRoute("/news/archive")({
         content: "Browse the full archive of field reports and foundation news.",
       },
       { property: "og:url", content: "https://manyangdisabilityfoundation.org/news/archive" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/news/archive" }],
   }),
-  loaderDeps: ({ search: { page, year } }) => ({ page, year }),
+  loaderDeps: ({ search: { page, year } }) => ({ page: page ?? 1, year: year ?? "all" }),
   loader: ({ deps }) => fetchArchive({ data: deps }),
   component: ArchivePage,
 });
 
 function ArchivePage() {
-  const { page, year } = Route.useSearch();
+  const { page = 1, year = "all" } = Route.useSearch();
   const state = Route.useLoaderData();
 
   const totalPages = Math.max(1, Math.ceil(state.total / PAGE_SIZE));
@@ -133,7 +135,7 @@ function ArchivePage() {
           <Link
             key={y}
             to="/news/archive"
-            search={{ page: 1, year: y }}
+            search={y === "all" ? {} : { year: y }}
             className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-colors ${
               year === y
                 ? "bg-blue-600 text-white"

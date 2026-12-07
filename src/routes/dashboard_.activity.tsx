@@ -110,7 +110,7 @@ function Page() {
   );
 }
 
-export const Route = createFileRoute("/dashboard/activity")({
+export const Route = createFileRoute("/dashboard_/activity")({
   head: () => ({
     meta: [
       { title: "Account activity — Manyang Disability Foundation" },

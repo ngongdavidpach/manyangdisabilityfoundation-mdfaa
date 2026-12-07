@@ -10,7 +10,8 @@ export const Route = createFileRoute("/request")({
         content:
           "Submit a request for mobility aid support from the Manyang Disability Foundation.",
       },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: "index,follow" },
+      { name: "twitter:card", content: "summary" },
       { property: "og:title", content: "Request Mobility Aid — Manyang Disability Foundation" },
       {
         property: "og:description",
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/request")({
       { property: "og:url", content: "https://manyangdisabilityfoundation.org/request" },
       { property: "og:image", content: "https://manyangdisabilityfoundation.org/images/logo.png" },
     ],
+    links: [{ rel: "canonical", href: "https://manyangdisabilityfoundation.org/request" }],
   }),
   component: RequestView,
 });

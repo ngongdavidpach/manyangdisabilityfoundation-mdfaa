@@ -1,3 +1,4 @@
+import { usePublishedPage } from "../contexts/PublishedContentContext";
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -36,6 +37,8 @@ const PATH_FOR: Record<string, string> = {
 
 export const Navbar: React.FC = () => {
   const navigate = useNavigate();
+  const navigation = usePublishedPage("navigation") ?? {};
+  const donate = usePublishedPage("donate") ?? {};
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const { content: foundationInfo } = useFoundationInfo();
@@ -43,10 +46,10 @@ export const Navbar: React.FC = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
 
   const [navConfig, setNavConfig] = useState<{ order: string[]; flags: Record<string, boolean> }>({
-    order: NAV_ITEM_DEFS.map((i) => i.id),
-    flags: {},
+    order: resolveNavOrder(navigation["order"]),
+    flags: navigation,
   });
-  const [showDonateButton, setShowDonateButton] = useState(true);
+  const [showDonateButton, setShowDonateButton] = useState(donate["showDonateButton"] !== false);
 
   useEffect(() => {
     supabase

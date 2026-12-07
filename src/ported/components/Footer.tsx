@@ -1,3 +1,4 @@
+import { usePublishedPage } from "../contexts/PublishedContentContext";
 import React, { useEffect, useState } from "react";
 import { Mail, Phone, MapPin, Heart, ArrowRight, CheckCircle2 } from "lucide-react";
 import acncTickAsset from "@/assets/acnc-charity-tick.jpg.asset.json";
@@ -46,6 +47,9 @@ import { normalizeFooterResources, safeResourceHref, type FooterResource } from 
 const PATH_FOR: Record<string, string> = {
   home: "/",
   about: "/about",
+  staff: "/staff",
+  events: "/events",
+  contact: "/contact",
   programs: "/programs",
   gallery: "/gallery",
   request: "/request",
@@ -89,14 +93,18 @@ const TikTokIcon = ({ className = "" }: { className?: string }) => (
 
 export const Footer: React.FC = () => {
   const navigate = useNavigate();
+  const footer = usePublishedPage("footer") ?? {};
+  const navigation = usePublishedPage("navigation") ?? {};
+  const donate = usePublishedPage("donate") ?? {};
+  const csr = usePublishedPage("csr-sponsorship") ?? {};
 
   const [email, setEmailVal] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const [s, setS] = useState<FooterSettings>(DEFAULTS);
+  const [s, setS] = useState<FooterSettings>({ ...DEFAULTS, ...footer, socials: { ...DEFAULTS.socials, ...footer["socials"] } });
   const [navLinks, setNavLinks] = useState(
-    NAV_ITEM_DEFS.map((d) => ({ id: d.id, label: d.label })),
+    resolveNavOrder(navigation["order"]).map(id => NAV_ITEM_DEFS.find(d => d.id === id)).filter((d): d is (typeof NAV_ITEM_DEFS)[number] => !!d && navigation[d.flag] !== false).map(d => ({ id: d.id, label: d.label })),
   );
-  const [showDonateButton, setShowDonateButton] = useState(true);
+  const [showDonateButton, setShowDonateButton] = useState(donate["showDonateButton"] !== false);
 
   useEffect(() => {
     supabase
@@ -142,10 +150,10 @@ export const Footer: React.FC = () => {
     }
   };
 
-  const [csrHidden, setCsrHidden] = useState(false);
+  const [csrHidden, setCsrHidden] = useState(csr["visible"] !== true);
   useEffect(() => {
     supabase.from("page_settings").select("content").eq("page_key", "csr-sponsorship").maybeSingle()
-      .then(({ data }) => setCsrHidden((data?.content as any)?.visible === false));
+      .then(({ data }) => setCsrHidden(!data || (data.content as any)?.visible === false));
   }, []);
 
   const handleLink = (page: string) => {
@@ -238,15 +246,15 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-sm">
               {navLinks.map((link) => (
                 <li key={link.id}>
-                  <button
-                    onClick={() => handleLink(link.id)}
+                  <Link
+                    to={PATH_FOR[link.id] || "/"}
                     className="text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5 group text-left"
                   >
                     <span className="group-hover:translate-x-1 transition-transform text-blue-500">
                       ›
                     </span>
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -360,9 +368,9 @@ export const Footer: React.FC = () => {
               Cookie settings
             </Link>
             <span>•</span>
-            <button onClick={() => handleLink("about")} className="hover:text-slate-300">
+            <Link to="/about" className="hover:text-slate-300">
               Governance
-            </button>
+            </Link>
           </div>
 
         </div>

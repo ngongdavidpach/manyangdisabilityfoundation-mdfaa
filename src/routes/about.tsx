@@ -20,7 +20,7 @@ export const Route = createFileRoute("/about")({
     const orgDescription =
       sd?.orgDescription?.trim() ||
       "Manyang Disability Foundation supports persons with disabilities through mobility aids, healthcare access, inclusive education, and sustainable livelihoods.";
-    const sameAs = (sd?.orgSameAs || "https://manyangdisabilityfoundation.lovable.app")
+    const sameAs = (sd?.orgSameAs || "")
       .split(/[\n,]/)
       .map((s) => s.trim())
       .filter(Boolean);

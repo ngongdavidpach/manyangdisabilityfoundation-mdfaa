@@ -3,7 +3,7 @@ import { useState } from "react";
 import { buildFieldReportsPdf, downloadBlob } from "@/lib/fieldReportsPdf";
 import { FIELD_REPORTS, FIELD_REPORTS_SUMMARY } from "@/ported/data/fieldReports";
 
-const URL = "https://manyangdisabilityfoundation.lovable.app/field-reports";
+const URL = "https://manyangdisabilityfoundation.org/field-reports";
 const title = "Field Reports 2026 — Manyang Disability Foundation";
 const description = "Our 2026 field work: wheelchairs for children in Kakuma and surgery for children from Juba and Kakuma — more than 100 children helped.";
 

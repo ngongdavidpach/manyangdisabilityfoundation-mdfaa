@@ -37,7 +37,7 @@ function estimateReadTime(text: string | null | undefined): string {
   return `${mins} min read`;
 }
 
-export const Route = createFileRoute("/news/$slug")({
+export const Route = createFileRoute("/news_/$slug")({
   loader: async ({ params }) => {
     const [article, rawEvents] = await Promise.all([
       getPublishedArticle({ data: { slug: params.slug } }),

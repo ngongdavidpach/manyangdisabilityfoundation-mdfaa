@@ -4,7 +4,7 @@ import type { Database } from "@/integrations/supabase/types";
 
 export type VisibilityFlags = { csrVisible: boolean; showPartnership: boolean };
 
-/** Public read of admin visibility switches. Unset values count as "on". */
+/** Only published page settings can make a public page or partnership section visible. */
 export const getVisibilityFlags = createServerFn({ method: "GET" }).handler(
   async (): Promise<VisibilityFlags> => {
     try {
@@ -16,14 +16,15 @@ export const getVisibilityFlags = createServerFn({ method: "GET" }).handler(
       const { data } = await supabase
         .from("page_settings")
         .select("page_key, content")
+        .eq("published", true)
         .in("page_key", ["csr-sponsorship"]);
       const get = (k: string) => (data?.find((r) => r.page_key === k)?.content ?? {}) as any;
       return {
-        csrVisible: get("csr-sponsorship").visible !== false,
-        showPartnership: get("csr-sponsorship").showPartnership !== false,
+        csrVisible: !!data?.length && get("csr-sponsorship").visible !== false,
+        showPartnership: !!data?.length && get("csr-sponsorship").showPartnership !== false,
       };
     } catch {
-      return { csrVisible: true, showPartnership: true };
+      return { csrVisible: false, showPartnership: false };
     }
   },
 );
